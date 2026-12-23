@@ -38,11 +38,11 @@ jobs:
             POSTGRES_DB=noel
             POSTGRES_USER=noel
             POSTGRES_PASSWORD=noel
-            GATEWAY_PORT=8080
+            GATEWAY_PORT=8081
             EOF
             else
               sed -i "s/^GITHUB_USER=.*/GITHUB_USER=${GITHUB_USER_LOWER}/" .env
-              sed -i "s/^GATEWAY_PORT=.*/GATEWAY_PORT=8080/" .env
+              sed -i "s/^GATEWAY_PORT=.*/GATEWAY_PORT=8081/" .env
             fi
 
             echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u "${{ secrets.GHCR_USER }}" --password-stdin
