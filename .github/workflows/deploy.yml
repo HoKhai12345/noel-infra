@@ -19,8 +19,27 @@ jobs:
           password: ${{ secrets.VPS_PASSWORD }}
           script: |
             set -e
-            cd /opt/noel-infra
+            APP_DIR=/opt/noel-infra
+            REPO_URL=https://github.com/HoKhai12345/noel-infra.git
+
+            if [ ! -d "$APP_DIR/.git" ]; then
+              mkdir -p "$APP_DIR"
+              git clone "$REPO_URL" "$APP_DIR"
+            fi
+
+            cd "$APP_DIR"
             git pull origin main
+
+            if [ ! -f .env ]; then
+              cat > .env <<EOF
+            GITHUB_USER=${{ secrets.GHCR_USER }}
+            POSTGRES_DB=noel
+            POSTGRES_USER=noel
+            POSTGRES_PASSWORD=noel
+            GATEWAY_PORT=80
+            EOF
+            fi
+
             echo "${{ secrets.GHCR_TOKEN }}" | docker login ghcr.io -u "${{ secrets.GHCR_USER }}" --password-stdin
             docker compose -f docker-compose.prod.yml --env-file .env pull
             docker compose -f docker-compose.prod.yml --env-file .env up -d

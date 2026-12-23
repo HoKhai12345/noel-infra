@@ -33,17 +33,8 @@ Mở [http://localhost:8080](http://localhost:8080).
 1. Tạo 4 GitHub repo, push từng repo lên nhánh `main`.
 2. Đợi 3 workflow service build xong image trên GHCR.
 3. Nếu image đang private: vào GitHub Packages và chuyển sang public, hoặc để VPS `docker login ghcr.io`.
-4. Trên VPS:
-
-```bash
-sudo mkdir -p /opt/noel-infra
-sudo chown $USER:$USER /opt/noel-infra
-git clone https://github.com/<user>/noel-infra.git /opt/noel-infra
-cd /opt/noel-infra
-cp .env.example .env
-nano .env   # điền GITHUB_USER, mật khẩu DB, GATEWAY_PORT=80
-docker compose -f docker-compose.prod.yml --env-file .env up -d
-```
+4. Trên VPS cần cài sẵn Docker + Docker Compose, và user SSH phải ghi được `/opt/noel-infra`.
+   Lần deploy đầu, workflow sẽ tự clone repo và tạo `.env` nếu chưa có.
 
 5. Mở firewall VPS cho cổng 80. Không mở 3001, 3002, 5432.
 
