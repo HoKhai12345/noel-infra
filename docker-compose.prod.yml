@@ -1,6 +1,7 @@
 # Chạy trên VPS.
 # Server không build source. Nó kéo image từ GHCR.
-# Đổi GITHUB_USER trong file .env thành username GitHub của bạn.
+# GITHUB_USER trong .env phải viết thường, ví dụ hokhai12345.
+# Docker không chấp nhận tên image có chữ hoa.
 
 services:
   postgres-db:

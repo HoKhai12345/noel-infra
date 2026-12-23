@@ -45,7 +45,7 @@ Mở [http://localhost:8080](http://localhost:8080).
 | `VPS_HOST` | IP hoặc domain VPS |
 | `VPS_USER` | user SSH, ví dụ `ubuntu` |
 | `VPS_PASSWORD` | mật khẩu SSH của VPS |
-| `GHCR_USER` | username GitHub |
+| `GHCR_USER` | username GitHub. Image trên GHCR dùng bản viết thường, ví dụ `hokhai12345` |
 | `GHCR_TOKEN` | Personal Access Token có quyền `read:packages` |
 
 ## Secret tùy chọn cho 3 repo service
