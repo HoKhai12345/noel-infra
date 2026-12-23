@@ -1,0 +1,81 @@
+# Chạy LOCAL để học.
+# Các repo service phải nằm cạnh noel-infra:
+#   noel/noel-infra
+#   noel/web-noel
+#   noel/greeting-svc
+#   noel/gift-svc
+#
+# cd noel-infra
+# docker compose up --build
+# Mở http://localhost:8080
+
+services:
+  postgres-db:
+    image: postgres:16-alpine
+    container_name: postgres-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-noel}
+      POSTGRES_USER: ${POSTGRES_USER:-noel}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-noel}
+    volumes:
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - noel_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-noel} -d ${POSTGRES_DB:-noel}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  greeting-svc:
+    build: ../greeting-svc
+    container_name: greeting-svc
+    environment:
+      ASPNETCORE_URLS: http://+:3001
+      CONNECTION_STRING: Host=postgres-db;Port=5432;Database=${POSTGRES_DB:-noel};Username=${POSTGRES_USER:-noel};Password=${POSTGRES_PASSWORD:-noel}
+    networks:
+      - noel_net
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+
+  gift-svc:
+    build: ../gift-svc
+    container_name: gift-svc
+    environment:
+      ASPNETCORE_URLS: http://+:3002
+      CONNECTION_STRING: Host=postgres-db;Port=5432;Database=${POSTGRES_DB:-noel};Username=${POSTGRES_USER:-noel};Password=${POSTGRES_PASSWORD:-noel}
+    networks:
+      - noel_net
+    depends_on:
+      postgres-db:
+        condition: service_healthy
+
+  web-noel:
+    build: ../web-noel
+    container_name: web-noel
+    networks:
+      - noel_net
+
+  gateway:
+    image: nginx:1.27-alpine
+    container_name: gateway
+    ports:
+      - "${GATEWAY_PORT:-8080}:80"
+    volumes:
+      - ./gateway/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      - noel_net
+    depends_on:
+      - web-noel
+      - greeting-svc
+      - gift-svc
+
+networks:
+  noel_net:
+    name: noel_net
+    driver: bridge
+
+volumes:
+  pgdata:
