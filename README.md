@@ -53,7 +53,7 @@ docker compose -f docker-compose.prod.yml --env-file .env up -d
 |---|---|
 | `VPS_HOST` | IP hoặc domain VPS |
 | `VPS_USER` | user SSH, ví dụ `ubuntu` |
-| `VPS_SSH_KEY` | private key để Actions SSH vào VPS |
+| `VPS_PASSWORD` | mật khẩu SSH của VPS |
 | `GHCR_USER` | username GitHub |
 | `GHCR_TOKEN` | Personal Access Token có quyền `read:packages` |
 
