@@ -36,7 +36,7 @@ Mở [http://localhost:8080](http://localhost:8080).
 4. Trên VPS cần cài sẵn Docker + Docker Compose, và user SSH phải ghi được `/opt/noel-infra`.
    Lần deploy đầu, workflow sẽ tự clone repo và tạo `.env` nếu chưa có.
 
-5. Mở firewall VPS cho cổng 80. Không mở 3001, 3002, 5432.
+5. Mở firewall VPS cho cổng 8080. Không mở 3001, 3002, 5432.
 
 ## GitHub Secrets cho repo `noel-infra`
 
